@@ -1968,3 +1968,255 @@ elevenlabs-convai.visible {
 .quote-form .form-group input {
   padding: 12px 14px;
 }
+
+/* ===== Extra animations ===== */
+@view-transition { navigation: auto; }
+
+.navbar.scrolled {
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+}
+
+.hero { position: relative; isolation: isolate; overflow: hidden; }
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 30% 35%, rgba(99, 102, 241, 0.22), transparent 35%),
+    radial-gradient(circle at 70% 60%, rgba(20, 184, 166, 0.18), transparent 35%);
+  animation: drift 14s ease-in-out infinite alternate;
+}
+@keyframes drift { to { transform: translate(8%, -5%) scale(1.1); } }
+
+.hero h1.split { animation: none; opacity: 1; transform: none; }
+.word { display: inline-block; opacity: 0; animation: fadeUp 0.6s ease forwards; }
+
+.glow { position: relative; }
+.glow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+  background: radial-gradient(240px circle at var(--x) var(--y), rgba(129, 140, 248, 0.18), transparent 70%);
+}
+.glow:hover::after { opacity: 1; }
+
+.portfolio-image { overflow: hidden; }
+.portfolio-image img { transition: transform 0.5s ease; }
+.portfolio-item:hover img { transform: scale(1.07); }
+.portfolio-item:not(.hidden) { animation: pop 0.4s ease; }
+@keyframes pop { from { scale: 0.94; } }
+
+.btn { transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease; }
+.btn:active { transform: scale(0.96); }
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  .hero::before, .portfolio-item:not(.hidden) { animation: none; }
+  .portfolio-item:hover img { transform: none; }
+}
+
+/* ===== Deep navy theme ===== */
+:root {
+  color-scheme: dark;
+  --color-bg: #0a0f2c;
+  --color-bg-alt: rgba(255, 255, 255, 0.05);
+  --color-text: #eef1ff;
+  --color-text-muted: #aab2d5;
+  --color-border: rgba(255, 255, 255, 0.12);
+  --color-primary: #5b7cff;
+  --color-primary-dark: #7c5cff;
+  --color-primary-light: rgba(124, 92, 255, 0.18);
+}
+body { isolation: isolate; }
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 15% 15%, rgba(47, 91, 255, 0.35), transparent 45%),
+    radial-gradient(circle at 85% 75%, rgba(139, 61, 255, 0.30), transparent 45%);
+}
+.hero { background: transparent; }
+.navbar { background: rgba(10, 15, 44, 0.7); }
+.nav-links.open, .contact-fab-option, .quote-modal > div { background-color: #131a42; }
+input, textarea, select { background-color: #131a42; color: var(--color-text); }
+
+
+/* ===================================
+   32. EXTRA ANIMATIONS
+=================================== */
+
+/* Page fade-in and navbar drop */
+body {
+  animation: pageFade 0.5s ease;
+}
+
+@keyframes pageFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.navbar {
+  animation: navDrop 0.6s ease backwards;
+}
+
+@keyframes navDrop {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(0); }
+}
+
+/* Scroll progress bar */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+  z-index: 1100;
+  transition: width 0.1s linear;
+}
+
+/* Floating hero blobs */
+.hero::before,
+.hero::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero::before {
+  width: 360px;
+  height: 360px;
+  background: rgba(47, 91, 255, 0.14);
+  top: -80px;
+  left: -80px;
+  animation: floatBlob 12s ease-in-out infinite;
+}
+
+.hero::after {
+  width: 300px;
+  height: 300px;
+  background: rgba(16, 185, 129, 0.14);
+  bottom: -60px;
+  right: -60px;
+  animation: floatBlob 14s ease-in-out infinite reverse;
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes floatBlob {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(40px, 30px) scale(1.15); }
+}
+
+/* Shimmering headline highlight */
+.hero h1.hero-headline .highlight {
+  background: linear-gradient(90deg, var(--color-primary), var(--color-accent), var(--color-primary));
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: shimmerText 5s linear infinite;
+}
+
+@keyframes shimmerText {
+  to { background-position: 200% center; }
+}
+
+/* Button shine on hover */
+.btn-primary {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: skewX(-20deg);
+  pointer-events: none;
+}
+
+.btn-primary:hover::after {
+  animation: btnShine 0.8s ease;
+}
+
+@keyframes btnShine {
+  to { left: 130%; }
+}
+
+/* Nav underline (desktop only) */
+@media (min-width: 861px) {
+  .nav-links a:not(.nav-cta)::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 0;
+    height: 2px;
+    background: var(--color-primary);
+    transition: width 0.3s ease;
+  }
+
+  .nav-links a:not(.nav-cta):hover::after {
+    width: 100%;
+  }
+}
+
+/* Floating contact button pulse */
+.contact-fab-main {
+  animation: fabPulse 2.6s infinite;
+}
+
+@keyframes fabPulse {
+  0% { box-shadow: 0 0 0 0 rgba(47, 91, 255, 0.45); }
+  70% { box-shadow: 0 0 0 16px rgba(47, 91, 255, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(47, 91, 255, 0); }
+}
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Respect reduced-motion settings */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}

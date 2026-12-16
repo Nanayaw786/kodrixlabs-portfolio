@@ -516,3 +516,178 @@ if (quoteModal) {
     });
   }
 }
+
+
+// ===================================
+// 11. EXTRA ANIMATIONS
+// ===================================
+const calmMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+if (!calmMotion) {
+  // Headline appears word by word
+  const headline = document.querySelector('.hero h1');
+  if (headline) {
+    let count = 0;
+    const walker = document.createTreeWalker(headline, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(function (node) {
+      const parts = document.createDocumentFragment();
+      node.textContent.split(/(\s+)/).forEach(function (piece) {
+        if (!piece.trim()) return parts.append(piece);
+        const word = document.createElement('span');
+        word.className = 'word';
+        word.style.animationDelay = (count++ * 0.06) + 's';
+        word.textContent = piece;
+        parts.append(word);
+      });
+      node.replaceWith(parts);
+    });
+    headline.classList.add('split');
+  }
+
+  // Stats count up
+  document.querySelectorAll('.stat-number, .metric-number').forEach(function (el) {
+    const finalText = el.textContent;
+    const match = finalText.match(/^(\D*)(\d+(?:\.\d+)?)(.*)$/);
+    if (!match) return;
+    const decimals = (match[2].split('.')[1] || '').length;
+    new IntersectionObserver(function (entries, watcher) {
+      if (!entries[0].isIntersecting) return;
+      watcher.disconnect();
+      const start = performance.now();
+      (function tick(now) {
+        const t = Math.max(0, Math.min((now - start) / 1400, 1));
+        const value = match[2] * (1 - Math.pow(1 - t, 3));
+        el.textContent = t < 1 ? match[1] + value.toFixed(decimals) + match[3] : finalText;
+        if (t < 1) requestAnimationFrame(tick);
+      })(start);
+    }).observe(el);
+  });
+
+  // Cards slide in one after another, then get their normal hover speed back
+  revealTargets.forEach(function (el) {
+    const index = Array.from(el.parentElement.children).indexOf(el);
+    el.style.transitionDelay = (index % 4) * 0.1 + 's';
+    el.addEventListener('transitionend', function done(event) {
+      if (event.target !== el || el.style.opacity !== '1') return;
+      el.style.transition = el.style.transform = el.style.transitionDelay = '';
+      el.removeEventListener('transitionend', done);
+    });
+  });
+}
+
+// Light follows the mouse across cards
+document.querySelectorAll('.highlight-card, .service-card, .case-study-card, .portfolio-item, .price-card').forEach(function (card) {
+  card.classList.add('glow');
+  card.addEventListener('pointermove', function (event) {
+    const box = card.getBoundingClientRect();
+    card.style.setProperty('--x', event.clientX - box.left + 'px');
+    card.style.setProperty('--y', event.clientY - box.top + 'px');
+  });
+});
+
+
+// ===================================
+// 11. EXTRA ANIMATIONS
+// ===================================
+(function () {
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Scroll progress bar
+  var bar = document.createElement('div');
+  bar.className = 'scroll-progress';
+  document.body.appendChild(bar);
+
+  function updateProgress() {
+    var scrollTop = window.scrollY || document.documentElement.scrollTop;
+    var height = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = (height > 0 ? (scrollTop / height) * 100 : 0) + '%';
+  }
+
+  window.addEventListener('scroll', updateProgress);
+  updateProgress();
+
+  if (!('IntersectionObserver' in window) || reduceMotion) {
+    return;
+  }
+
+  // Scroll reveal with stagger
+  var revealSelector = '.section-tag, section h2, .section-subtext, .pricing-why, .pricing-block-title, .price-card, .easy-list li, .price-note, .price-disclaimer, .contact-form-card, .contact-details, .about-inner > p, .case-study-header, .lessons-block';
+
+  var targets = Array.prototype.filter.call(document.querySelectorAll(revealSelector), function (el) {
+    return !el.closest('.hero');
+  });
+
+  targets.forEach(function (el) {
+    el.classList.add('reveal');
+  });
+
+  var revealObserver = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+
+      var el = entry.target;
+      var index = Array.prototype.indexOf.call(el.parentNode.children, el);
+      el.style.transitionDelay = Math.min(index, 6) * 80 + 'ms';
+      el.classList.add('in-view');
+      revealObserver.unobserve(el);
+
+      // Clean up so hover effects behave normally afterwards
+      setTimeout(function () {
+        el.classList.remove('reveal');
+        el.classList.remove('in-view');
+        el.style.transitionDelay = '';
+      }, 1300);
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  targets.forEach(function (el) {
+    revealObserver.observe(el);
+  });
+
+  // Count-up numbers
+  function animateCounter(el) {
+    var original = el.textContent.trim();
+    var match = original.match(/^([0-9.]+)(.*)$/);
+    if (!match) return;
+
+    var target = parseFloat(match[1]);
+    var suffix = match[2];
+    var decimals = (match[1].split('.')[1] || '').length;
+    var duration = 1800;
+    var startTime = null;
+
+    function step(timestamp) {
+      if (!startTime) startTime = timestamp;
+      var progress = Math.min((timestamp - startTime) / duration, 1);
+      var eased = 1 - Math.pow(1 - progress, 3);
+      el.textContent = (target * eased).toFixed(decimals) + suffix;
+
+      if (progress < 1) {
+        requestAnimationFrame(step);
+      } else {
+        el.textContent = original;
+      }
+    }
+
+    requestAnimationFrame(step);
+  }
+
+  var counterObserver = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+
+      var el = entry.target;
+      counterObserver.unobserve(el);
+      var delay = el.classList.contains('stat-number') ? 700 : 0;
+      setTimeout(function () {
+        animateCounter(el);
+      }, delay);
+    });
+  }, { threshold: 0.5 });
+
+  document.querySelectorAll('.stat-number, .metric-number').forEach(function (el) {
+    counterObserver.observe(el);
+  });
+})();
