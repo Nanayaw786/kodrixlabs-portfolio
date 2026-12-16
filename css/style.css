@@ -2220,3 +2220,162 @@ body {
     transform: none;
   }
 }
+
+
+/* ===================================
+   33. HEADLINE HIGHLIGHT FIX
+=================================== */
+.hero h1.hero-headline .highlight {
+  background: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  -webkit-text-fill-color: currentColor !important;
+  color: #7d9bff;
+  animation: highlightGlow 4s ease-in-out infinite;
+}
+
+@keyframes highlightGlow {
+  0%, 100% {
+    color: #7d9bff;
+    text-shadow: 0 0 18px rgba(125, 155, 255, 0.45);
+  }
+  50% {
+    color: #34d399;
+    text-shadow: 0 0 18px rgba(52, 211, 153, 0.45);
+  }
+}
+
+
+/* ===================================
+   34. 3D EFFECTS + LUXURY POLISH
+=================================== */
+:root {
+  --color-gold: #d4af37;
+  --color-gold-light: #f1d98a;
+}
+
+/* Gold line under section headings */
+section h2::after {
+  content: '';
+  display: block;
+  width: 56px;
+  height: 3px;
+  margin-top: 14px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--color-gold), var(--color-gold-light));
+}
+
+.skills h2::after,
+.tools h2::after,
+.contact h2::after {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Gold badges */
+.price-badge {
+  background: linear-gradient(135deg, var(--color-gold), var(--color-gold-light));
+  color: #1a1405;
+  box-shadow: 0 4px 14px rgba(212, 175, 55, 0.35);
+}
+
+/* 3D tilt cards */
+.tilt-card {
+  position: relative;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.tilt-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.22), transparent 55%);
+  z-index: 2;
+}
+
+.tilt-card:hover::after {
+  opacity: 1;
+}
+
+/* 3D hero scene */
+.hero-3d {
+  position: absolute;
+  right: 7%;
+  top: 50%;
+  width: 340px;
+  height: 340px;
+  margin-top: -170px;
+  perspective: 1100px;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.38;
+  transform: translate3d(var(--px, 0px), var(--py, 0px), 0);
+  transition: transform 0.4s ease-out;
+}
+
+.hero-3d-core {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 90px;
+  height: 90px;
+  margin: -45px 0 0 -45px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #ffffff, #7d9bff 40%, #2f5bff 75%);
+  box-shadow: 0 0 60px rgba(125, 155, 255, 0.8);
+  animation: corePulse 4s ease-in-out infinite;
+}
+
+.hero-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid rgba(125, 155, 255, 0.7);
+}
+
+.hero-ring.ring-a {
+  animation: ringSpinA 16s linear infinite;
+}
+
+.hero-ring.ring-b {
+  inset: 34px;
+  border-color: rgba(52, 211, 153, 0.65);
+  animation: ringSpinB 20s linear infinite;
+}
+
+.hero-ring.ring-c {
+  inset: 70px;
+  border-color: rgba(212, 175, 55, 0.8);
+  animation: ringSpinC 12s linear infinite;
+}
+
+@keyframes ringSpinA {
+  from { transform: rotateY(25deg) rotateX(0deg); }
+  to { transform: rotateY(25deg) rotateX(360deg); }
+}
+
+@keyframes ringSpinB {
+  from { transform: rotateX(25deg) rotateY(360deg); }
+  to { transform: rotateX(25deg) rotateY(0deg); }
+}
+
+@keyframes ringSpinC {
+  from { transform: rotateZ(60deg) rotateX(0deg); }
+  to { transform: rotateZ(60deg) rotateX(360deg); }
+}
+
+@keyframes corePulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.12); }
+}
+
+@media (max-width: 1000px) {
+  .hero-3d {
+    display: none;
+  }
+}

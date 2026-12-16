@@ -691,3 +691,67 @@ document.querySelectorAll('.highlight-card, .service-card, .case-study-card, .po
     counterObserver.observe(el);
   });
 })();
+
+
+// ===================================
+// 12. 3D EFFECTS
+// ===================================
+(function () {
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var canHover = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  if (reduceMotion) {
+    return;
+  }
+
+  // 3D hero scene
+  var hero = document.querySelector('.hero');
+  if (hero) {
+    var scene = document.createElement('div');
+    scene.className = 'hero-3d';
+    scene.innerHTML = '<div class="hero-3d-core"></div><div class="hero-ring ring-a"></div><div class="hero-ring ring-b"></div><div class="hero-ring ring-c"></div>';
+    hero.appendChild(scene);
+
+    if (canHover) {
+      hero.addEventListener('mousemove', function (e) {
+        var rect = hero.getBoundingClientRect();
+        var px = ((e.clientX - rect.left) / rect.width - 0.5) * 40;
+        var py = ((e.clientY - rect.top) / rect.height - 0.5) * 40;
+        scene.style.setProperty('--px', px.toFixed(1) + 'px');
+        scene.style.setProperty('--py', py.toFixed(1) + 'px');
+      });
+    }
+  }
+
+  // 3D tilt cards
+  if (!canHover) {
+    return;
+  }
+
+  var cardSelector = '.price-card, .service-card, .highlight-card, .metric, .tool-item, .portfolio-item, .screenshot-box';
+
+  document.querySelectorAll(cardSelector).forEach(function (card) {
+    card.classList.add('tilt-card');
+
+    card.addEventListener('mouseenter', function () {
+      card.style.transition = 'transform 0.12s ease-out, box-shadow 0.3s ease, opacity 0.6s ease';
+    });
+
+    card.addEventListener('mousemove', function (e) {
+      var rect = card.getBoundingClientRect();
+      var x = (e.clientX - rect.left) / rect.width;
+      var y = (e.clientY - rect.top) / rect.height;
+      var rotY = (x - 0.5) * 14;
+      var rotX = (0.5 - y) * 14;
+
+      card.style.transform = 'perspective(900px) rotateX(' + rotX.toFixed(2) + 'deg) rotateY(' + rotY.toFixed(2) + 'deg) translateY(-6px) scale(1.02)';
+      card.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
+      card.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+    });
+
+    card.addEventListener('mouseleave', function () {
+      card.style.transition = 'transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, opacity 0.6s ease';
+      card.style.transform = '';
+    });
+  });
+})();
