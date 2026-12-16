@@ -755,3 +755,24 @@ document.querySelectorAll('.highlight-card, .service-card, .case-study-card, .po
     });
   });
 })();
+
+
+// ===================================
+// 13. HERO PHOTO
+// ===================================
+(function () {
+  var hero = document.querySelector('.hero');
+  if (!hero) {
+    return;
+  }
+
+  var scene = hero.querySelector('.hero-3d');
+  if (!scene) {
+    scene = document.createElement('div');
+    scene.className = 'hero-3d';
+    hero.appendChild(scene);
+  }
+
+  scene.classList.add('has-photo');
+  scene.innerHTML = '<div class="hero-ring ring-a"></div><div class="hero-ring ring-b"></div><div class="hero-ring ring-c"></div><div class="hero-photo"><img src="assets/images/samuel.jpg" alt="Samuel Annane Mensah"></div>';
+})();
