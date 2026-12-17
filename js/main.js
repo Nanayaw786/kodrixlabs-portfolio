@@ -776,3 +776,53 @@ document.querySelectorAll('.highlight-card, .service-card, .case-study-card, .po
   scene.classList.add('has-photo');
   scene.innerHTML = '<div class="hero-ring ring-a"></div><div class="hero-ring ring-b"></div><div class="hero-ring ring-c"></div><div class="hero-photo"><img src="assets/images/samuel.jpg" alt="Samuel Annane Mensah"></div>';
 })();
+
+
+// ===================================
+// 14. MOBILE POLISH
+// ===================================
+(function () {
+  // Close the mobile menu when tapping outside it
+  var navLinksEl = document.getElementById('navLinks');
+  var navToggleEl = document.getElementById('navToggle');
+
+  if (navLinksEl && navToggleEl) {
+    document.addEventListener('click', function (e) {
+      if (
+        navLinksEl.classList.contains('open') &&
+        !navLinksEl.contains(e.target) &&
+        !navToggleEl.contains(e.target)
+      ) {
+        navLinksEl.classList.remove('open');
+        navToggleEl.classList.remove('active');
+      }
+    });
+  }
+
+  // Swipe left or right in the image viewer
+  var lightboxEl = document.getElementById('lightbox');
+
+  if (lightboxEl) {
+    var startX = 0;
+    var startY = 0;
+
+    lightboxEl.addEventListener('touchstart', function (e) {
+      startX = e.changedTouches[0].clientX;
+      startY = e.changedTouches[0].clientY;
+    }, { passive: true });
+
+    lightboxEl.addEventListener('touchend', function (e) {
+      var dx = e.changedTouches[0].clientX - startX;
+      var dy = e.changedTouches[0].clientY - startY;
+
+      if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy)) {
+        return;
+      }
+
+      var btn = document.getElementById(dx < 0 ? 'lightboxNext' : 'lightboxPrev');
+      if (btn) {
+        btn.click();
+      }
+    }, { passive: true });
+  }
+})();
