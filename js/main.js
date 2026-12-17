@@ -288,16 +288,16 @@ if (contactForm) {
     })
       .then(function (response) {
         if (response.ok) {
-          formStatus.textContent = "Thanks! Your message has been sent — I'll get back to you soon.";
+          formStatus.textContent = "Thanks! Your message has been sent — we'll get back to you soon.";
           formStatus.classList.add('success');
           contactForm.reset();
         } else {
-          formStatus.textContent = 'Something went wrong. Please try again or email me directly.';
+          formStatus.textContent = 'Something went wrong. Please try again or email us directly.';
           formStatus.classList.add('error');
         }
       })
       .catch(function () {
-        formStatus.textContent = 'Something went wrong. Please try again or email me directly.';
+        formStatus.textContent = 'Something went wrong. Please try again or email us directly.';
         formStatus.classList.add('error');
       })
       .finally(function () {
